@@ -16,9 +16,11 @@ def login(c, user):
 
 
 def test_healthz_is_ok():
-    r = client().get("/healthz")
-    assert r.status_code == 200
-    assert r.get_json()["status"] == "ok"
+    c = client()
+    for path in ("/healthz", "/healthz/"):
+        r = c.get(path)
+        assert r.status_code == 200
+        assert r.get_json()["status"] == "ok"
 
 
 def test_home_requires_login():
