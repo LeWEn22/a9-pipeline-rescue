@@ -151,6 +151,9 @@ jobs:
           echo "### Prod: ${{ steps.deploy.outputs.url }}  (approved by a reviewer, smoke test passed)" >> "$GITHUB_STEP_SUMMARY"
 
   release:
+    permissions:
+      contents: write
+      pull-requests: read
     name: Release
     needs: deploy-prod
     runs-on: ubuntu-latest
